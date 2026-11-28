@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NAVTruth — High-Yield ETF NAV Erosion &amp; House Money Simulator</title>
+  <meta name="description" content="See the truth behind 80%–200% yields. Compare DRIP ON vs. Take Cash, NAV erosion, ROC tax deferral, and House Money payback on MSTY, TSLY, CONY, JEPI, JEPQ &amp; SCHD." />
+  <link rel="canonical" href="https://navtruth.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="NAVTruth — High-Yield ETF NAV Erosion &amp; House Money Simulator" />
+  <meta property="og:description" content="See the truth behind 80%–200% yields. Compare DRIP ON vs. Take Cash, NAV erosion, ROC tax deferral, and House Money payback on MSTY, TSLY, CONY, JEPI, JEPQ &amp; SCHD." />
+  <meta property="og:url" content="https://navtruth.com/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NAVTruth — High-Yield ETF NAV Erosion &amp; House Money Simulator" />
+  <meta name="twitter:description" content="See the truth behind 80%–200% yields. Compare DRIP ON vs. Take Cash, NAV erosion, ROC tax deferral, and House Money payback on MSTY, TSLY, CONY, JEPI, JEPQ &amp; SCHD." />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script>window.NAVTRUTH_CONFIG = {"brandName": "NAVTruth", "domain": "NAVTruth.com", "defaultTicker": "MSTY", "waitlistEndpoint": "https://script.google.com/macros/s/AKfycbzGXqVJmpv1lkkbcrouXlNNL6Ht6-K9PhbjuDfL_paVIgkgBifLDUl9zKwf-eXuW8Y2GA/exec"};</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "NAVTruth High-Yield ETF NAV Erosion & House Money Simulator", "url": "https://navtruth.com/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "description": "Free split-adjusted covered-call and high-yield ETF backtester comparing DRIP ON vs Take Cash (No-DRIP), NAV erosion, ROC tax deferral, and House Money payback."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why can Take Cash beat DRIP on high-yield covered-call ETFs like MSTY or CONY?", "acceptedAnswer": {"@type": "Answer", "text": "When an ETF suffers steep NAV erosion, reinvesting dividends (DRIP) buys additional shares into a declining share price, exposing those payouts to further principal decay. Taking cash preserves received distributions outside the decaying NAV."}}, {"@type": "Question", "name": "What does House Money % mean?", "acceptedAnswer": {"@type": "Answer", "text": "House Money % measures cumulative net after-tax cash distributions received relative to your initial principal. Once it reaches 100%, your original capital has been paid back in cash."}}, {"@type": "Question", "name": "How are reverse splits handled in NAVTruth calculations?", "acceptedAnswer": {"@type": "Answer", "text": "NAVTruth separates split-adjusted Close prices from split-adjusted ex-dividend cash distributions so reverse splits (such as TSLY, CONY, ULTY, or MSTY) never create artificial price spikes or double-counted dividends."}}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark">N</span>
+      <span>NAVTruth</span>
+      <span class="brand-tag">FREE TOOL</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/" class="active">NAV Simulator</a>
+      <a href="/compare/" class="">Compare ETFs (85)</a>
+      <a href="#waitlist" class="nav-cta">Early Bird Sheet ($9)</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="hero-kicker">Split-Adjusted NAV &amp; Dividends • 49 ETFs Verified</div>
+    <h1>Are High-Yield ETFs Actually Paying You — Or Paying Back Your Own Principal?</h1>
+    <p class="hero-sub">
+      Simulate <strong>Take Cash (No-DRIP)</strong> vs. <strong>DRIP ON</strong>, real <strong>NAV Erosion</strong>,
+      <strong>ROC tax deferral</strong>, and your exact <strong>House Money</strong> payback timeline.
+    </p>
+  </section>
+
+  <div id="verdictBanner" class="verdict-banner">
+    <span id="verdictBadge" class="verdict-badge">LOADING</span>
+    <div id="verdictText" class="verdict-text">Loading verified ETF price and dividend history...</div>
+  </div>
+
+  <section class="sim-grid" aria-label="ETF NAV Erosion Simulator">
+    <!-- Controls Panel -->
+    <aside class="card">
+      <h2 class="card-title">Simulation Controls</h2>
+
+      <div class="control-group">
+        <label class="control-label" for="tickerSelect"><span>Select ETF / Stock (49)</span></label>
+        <select id="tickerSelect" class="select-input"></select>
+        <div id="quickTickers" class="chip-row">
+          <button type="button" class="chip-btn active" data-symbol="MSTY">MSTY</button>
+<button type="button" class="chip-btn" data-symbol="TSLY">TSLY</button>
+<button type="button" class="chip-btn" data-symbol="CONY">CONY</button>
+<button type="button" class="chip-btn" data-symbol="ULTY">ULTY</button>
+<button type="button" class="chip-btn" data-symbol="NVDY">NVDY</button>
+<button type="button" class="chip-btn" data-symbol="JEPI">JEPI</button>
+<button type="button" class="chip-btn" data-symbol="JEPQ">JEPQ</button>
+<button type="button" class="chip-btn" data-symbol="SCHD">SCHD</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label class="control-label" for="investInput"><span>Initial Investment (USD)</span></label>
+        <input id="investInput" type="number" class="text-input mono" value="10000" min="100" step="500" />
+        <div id="investChips" class="chip-row">
+          <button type="button" class="chip-btn" data-amount="5000">$5k</button>
+          <button type="button" class="chip-btn active" data-amount="10000">$10k</button>
+          <button type="button" class="chip-btn" data-amount="25000">$25k</button>
+          <button type="button" class="chip-btn" data-amount="100000">$100k</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label class="control-label" for="startDateInput"><span>Start Date / Period</span></label>
+        <div id="rangeChips" class="chip-row" style="margin-top:0;margin-bottom:7px;">
+          <button type="button" class="chip-btn active" data-range="inception">Inception</button>
+          <button type="button" class="chip-btn" data-range="2y">2Y</button>
+          <button type="button" class="chip-btn" data-range="1y">1Y</button>
+          <button type="button" class="chip-btn" data-range="6m">6M</button>
+          <button type="button" class="chip-btn" data-range="ytd">YTD</button>
+        </div>
+        <input id="startDateInput" type="date" class="date-input mono" />
+      </div>
+
+      <div class="control-group">
+        <label class="control-label">
+          <span>Account / Tax Preset</span>
+          <span id="taxRateLabel" class="mono c-cyan">24%</span>
+        </label>
+        <div id="taxPresets" class="preset-grid">
+          <button type="button" class="preset-btn" data-preset="roth">Roth IRA (0%)</button>
+          <button type="button" class="preset-btn" data-preset="qualified">Qualified (15%)</button>
+          <button type="button" class="preset-btn active" data-preset="ordinary">Ordinary (24%)</button>
+          <button type="button" class="preset-btn" data-preset="custom">Custom Rate</button>
+        </div>
+        <div id="taxSliderWrap" style="margin-top:8px;">
+          <input id="taxSlider" type="range" class="range-slider" min="0" max="45" step="1" value="24" aria-label="Custom tax rate percentage" />
+        </div>
+      </div>
+
+      <div class="control-group">
+        <div class="control-label">
+          <span>Estimated ROC (Tax-Deferred)</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;">
+            <span id="rocLabel" class="mono pos">50%</span>
+            <span id="rocTooltipWrap" class="tooltip-wrap">
+              <button id="rocTooltipBtn" type="button" class="tooltip-trigger" aria-label="ROC tax deferral explanation">?</button>
+              <span class="tooltip-box">
+                <strong>Return of Capital (ROC) Rule:</strong> ROC distributions reduce your cost basis tax-free until basis hits $0 (100% House Money). Subsequent distributions above $0 basis become taxable. Figures are issuer estimates; verify final tax character on Form 1099-DIV.
+              </span>
+            </span>
+          </span>
+        </div>
+        <input id="rocSlider" type="range" class="range-slider" min="0" max="100" step="5" value="50" aria-label="ROC percentage" />
+      </div>
+
+      <div class="control-group">
+        <label class="checkbox-row">
+          <input id="underlyingToggle" type="checkbox" checked />
+          <span id="underlyingToggleLabel">Compare vs. Underlying (Total Return)</span>
+        </label>
+      </div>
+    </aside>
+
+    <!-- Results Column -->
+    <div>
+      <div class="kpi-grid">
+        <div class="kpi-card emerald">
+          <div class="kpi-title">Take Cash (No-DRIP)</div>
+          <div id="kpiCashVal" class="kpi-value mono">—</div>
+          <div id="kpiCashSub" class="kpi-sub">Share Value + Net Cash</div>
+        </div>
+        <div class="kpi-card cyan">
+          <div class="kpi-title">DRIP ON (Reinvested)</div>
+          <div id="kpiDripVal" class="kpi-value mono">—</div>
+          <div id="kpiDripSub" class="kpi-sub">Compounded Ending Value</div>
+        </div>
+        <div class="kpi-card crimson">
+          <div class="kpi-title">Share Value (NAV)</div>
+          <div id="kpiNavVal" class="kpi-value mono">—</div>
+          <div id="kpiNavSub" class="kpi-sub">Principal Price Change</div>
+        </div>
+        <div class="kpi-card amber">
+          <div class="kpi-title">House Money %</div>
+          <div id="kpiHmVal" class="kpi-value mono">—</div>
+          <div id="kpiHmSub" class="kpi-sub">Net Cash / Initial Stake</div>
+        </div>
+      </div>
+
+      <div class="card hm-card">
+        <div class="hm-header">
+          <strong style="font-size:14px;">Principal Payback Progress (House Money Gauge)</strong>
+          <span id="hmPctBadge" class="pill mono">0.0%</span>
+        </div>
+        <div class="hm-track">
+          <div id="hmFill" class="hm-fill" style="width:0%;"></div>
+        </div>
+        <div class="hm-meta">
+          <span id="hmLeftMeta">Net Cash Received: $0</span>
+          <span id="hmRightMeta">Target: 100% Principal Recovered</span>
+        </div>
+      </div>
+
+      <div class="card chart-card">
+        <div class="chart-header">
+          <div id="chartTitle" style="font-size:14px;font-weight:700;">Total Return Curve</div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-dot" style="background:#10B981;"></span>Take Cash</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#38BDF8;"></span>DRIP ON</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#F43F5E;"></span>NAV Only</span>
+            <span id="legendUnderlying" class="legend-item"><span class="legend-dot" style="background:#F59E0B;"></span><span id="legendUnderlyingName">Underlying</span></span>
+          </div>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="mainChart"></canvas>
+          <div id="chartTooltip" class="chart-tooltip"></div>
+        </div>
+        <div class="action-bar">
+          <button id="downloadPngBtn" type="button" class="btn btn-primary">Download Share Card (PNG) for Reddit</button>
+          <a id="compareLinkBtn" href="/compare/" class="btn btn-secondary">Open 1:1 Comparison Page</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Forward House Money Predictor -->
+  <section class="section">
+    <h2 class="section-title">Forward House Money Predictor (Decay-Adjusted)</h2>
+    <p class="section-sub">Most investors divide 100% by stated yield and forget NAV erosion shrinks future dollar payouts. Drag the sliders to stress-test payback time.</p>
+    <div class="card forward-grid">
+      <div>
+        <div class="control-group">
+          <div class="control-label">
+            <span>Assumed Annual Distribution Yield</span>
+            <span id="fwdYieldLabel" class="mono pos">60%</span>
+          </div>
+          <input id="fwdYieldSlider" type="range" class="range-slider" min="5" max="180" step="1" value="60" />
+        </div>
+        <div class="control-group">
+          <div class="control-label">
+            <span>Assumed Annual NAV Change (Erosion / Growth)</span>
+            <span id="fwdDecayLabel" class="mono neg">-30%/yr</span>
+          </div>
+          <input id="fwdDecaySlider" type="range" class="range-slider" min="-75" max="25" step="1" value="-30" />
+        </div>
+        <div id="fwdVerdict" style="font-size:13.5px;color:var(--text-muted);margin-top:10px;"></div>
+      </div>
+      <div class="forward-metrics">
+        <div class="mini-stat">
+          <div class="mini-stat-label">Decay-Adjusted House Money</div>
+          <div id="fwdMonthsVal" class="mini-stat-val mono">—</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-label">Naive Estimate (Ignoring Decay)</div>
+          <div id="fwdNaiveVal" class="mini-stat-val mono c-cyan">—</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-label">Projected Share Value at 100% HM</div>
+          <div id="fwdNavAtHmVal" class="mini-stat-val mono">—</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-label">10-Year Cumulative Cash Recovery</div>
+          <div id="fwd10yVal" class="mini-stat-val mono">—</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="waitlist" class="section">
+  <div class="waitlist-card">
+    <div>
+      <span class="waitlist-badge">Early Bird $9 (Regular $19) — Waitlist Open</span>
+      <h2 class="section-title">Track Your Full High-Yield Portfolio Automatically</h2>
+      <p class="section-sub" style="margin-bottom:8px;">
+        Built-in <code>GOOGLEFINANCE()</code> breaks on YieldMax payouts and ignores dividends.
+        Our Google Sheet connects directly to <strong>NAVTruth's weekly verified JSON feed</strong> via Apps Script — zero broken formulas, zero monthly SaaS fee.
+      </p>
+      <ul class="waitlist-bullets">
+        <li>Multi-ticker &amp; multi-lot tracking (your real cost basis, not generic inception dates)</li>
+        <li>Automatic House Money % &amp; remaining payback months per holding</li>
+        <li>1-click refresh synced with split-adjusted NAV &amp; dividends</li>
+      </ul>
+    </div>
+    <form id="waitlistForm" class="waitlist-form" novalidate>
+      <label class="control-label" style="margin-bottom:0;">
+        <span>Get notified when the Google Sheet drops ($9 Early Bird):</span>
+      </label>
+      <input type="email" name="email" class="text-input" placeholder="you@example.com" required aria-label="Email address" />
+      <select name="holdings" class="select-input" aria-label="Number of income ETFs you hold">
+        <option value="1-3">I hold 1–3 high-yield ETFs</option>
+        <option value="4-8" selected>I hold 4–8 high-yield ETFs</option>
+        <option value="9+">I hold 9+ high-yield ETFs</option>
+      </select>
+      <button type="submit" class="btn btn-primary">Reserve Early Bird $9 Access</button>
+      <div class="waitlist-msg" role="status" aria-live="polite"></div>
+      <div style="font-size:11.5px;color:var(--text-dim);">No spam. One launch email with your $9 discount link.</div>
+    </form>
+  </div>
+</section>
+
+  <!-- Featured Head-to-Head Comparisons -->
+  <section class="section">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+      <div>
+        <h2 class="section-title">Popular Head-to-Head Comparisons</h2>
+        <p class="section-sub" style="margin-bottom:0;">See whether high-yield option ETFs beat owning the underlying stock or lower-yield peers.</p>
+      </div>
+      <a href="/compare/" class="btn btn-secondary">View All 85 Matchups →</a>
+    </div>
+    <div class="pair-grid">
+      <a class="pair-link" href="/compare/msty-vs-mstr/"><span>MSTY vs MSTR</span><span class="pair-tag">Compare →</span></a>
+<a class="pair-link" href="/compare/tsly-vs-tsla/"><span>TSLY vs TSLA</span><span class="pair-tag">Compare →</span></a>
+<a class="pair-link" href="/compare/cony-vs-coin/"><span>CONY vs COIN</span><span class="pair-tag">Compare →</span></a>
+<a class="pair-link" href="/compare/nvdy-vs-nvda/"><span>NVDY vs NVDA</span><span class="pair-tag">Compare →</span></a>
+<a class="pair-link" href="/compare/amzy-vs-amzn/"><span>AMZY vs AMZN</span><span class="pair-tag">Compare →</span></a>
+<a class="pair-link" href="/compare/aply-vs-aapl/"><span>APLY vs AAPL</span><span class="pair-tag">Compare →</span></a>
+<a class="pair-link" href="/compare/gooy-vs-googl/"><span>GOOY vs GOOGL</span><span class="pair-tag">Compare →</span></a>
+<a class="pair-link" href="/compare/msfo-vs-msft/"><span>MSFO vs MSFT</span><span class="pair-tag">Compare →</span></a>
+<a class="pair-link" href="/compare/nfly-vs-nflx/"><span>NFLY vs NFLX</span><span class="pair-tag">Compare →</span></a>
+<a class="pair-link" href="/compare/plty-vs-pltr/"><span>PLTY vs PLTR</span><span class="pair-tag">Compare →</span></a>
+<a class="pair-link" href="/compare/smcy-vs-smci/"><span>SMCY vs SMCI</span><span class="pair-tag">Compare →</span></a>
+<a class="pair-link" href="/compare/ybtc-vs-ibit/"><span>YBTC vs IBIT</span><span class="pair-tag">Compare →</span></a>
+    </div>
+  </section>
+
+  <!-- Full 49-Ticker Snapshot -->
+  <section class="section">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+      <div>
+        <h2 class="section-title">All 49 Tracked ETFs &amp; Underlyings</h2>
+        <p class="section-sub" style="margin-bottom:0;">Click any column header to sort, or click any row to load into the simulator.</p>
+      </div>
+      <select id="categoryFilter" class="select-input" style="width:auto;min-width:200px;" aria-label="Filter by category">
+        <option value="ALL">All Categories (49)</option>
+        <option value="YieldMax">YieldMax</option>
+        <option value="Weekly Income">Weekly Income (0DTE)</option>
+        <option value="Covered Call">Covered Call</option>
+        <option value="Dividend Growth">Dividend Growth</option>
+        <option value="REIT / BDC">REIT / BDC</option>
+        <option value="Benchmark">Benchmark</option>
+        <option value="Underlying">Underlying Stock</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table id="snapshotTable">
+        <thead>
+          <tr>
+            <th data-sort="symbol">Ticker ↕</th>
+            <th data-sort="latest_price">Price ↕</th>
+            <th data-sort="ttm_yield_pct">TTM Yield ↕</th>
+            <th data-sort="nav_change_inception_pct">Inc. NAV ↕</th>
+            <th data-sort="total_return_inception_nodrip_pct">Inc. Take Cash ↕</th>
+            <th data-sort="total_return_inception_drip_pct">Inc. DRIP ON ↕</th>
+            <th data-sort="house_money_inception_pct">House Money ↕</th>
+            <th>Matchup</th>
+          </tr>
+        </thead>
+        <tbody id="snapshotBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <h2 class="section-title">Methodology &amp; Key Questions</h2>
+    <div class="faq-grid">
+      <div class="faq-item">
+        <h3>Why can Take Cash beat DRIP?</h3>
+        <p>When an ETF drops 70%–90% in share price, reinvesting payouts buys new shares into a decaying asset. Taking cash locks in realized distributions outside the declining NAV.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Are reverse splits handled accurately?</h3>
+        <p>Yes. NAVTruth pulls split-adjusted Close and split-adjusted Dividends separately, then runs an automated parity check against Yahoo's Adjusted Close oracle before publishing.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How does ROC affect my tax drag?</h3>
+        <p>Return of Capital lowers your cost basis tax-free until you reach 100% House Money ($0 basis). After that threshold, additional ROC distributions are modeled as taxable.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:10px;">
+      <div><strong>NAVTruth</strong> (NAVTruth.com) — Split-Adjusted High-Yield ETF Reality Check</div>
+      <div>Data synced: <span class="mono">2026-11-28T01:03:20Z</span> • <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">Chart on TradingView</a></div>
+    </div>
+    <div>
+      Disclaimer: For educational and simulation purposes only. Not financial, tax, or investment advice.
+      Historical distributions and ROC estimates do not guarantee future payouts. Always verify tax character via your broker's year-end Form 1099-DIV.
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/engine.js"></script>
+<script src="/assets/app.js"></script>
+</body>
+</html>

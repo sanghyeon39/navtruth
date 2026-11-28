@@ -1,0 +1,10 @@
+{
+  "brand_name": "NAVTruth",
+  "domain": "NAVTruth.com",
+  "base_url": "https://navtruth.com",
+  "default_ticker": "MSTY",
+  "waitlist_endpoint": "https://script.google.com/macros/s/AKfycbzGXqVJmpv1lkkbcrouXlNNL6Ht6-K9PhbjuDfL_paVIgkgBifLDUl9zKwf-eXuW8Y2GA/exec",
+  "early_bird_price": "$9",
+  "regular_price": "$19",
+  "tradingview_affiliate_url": "https://www.tradingview.com/"
+}

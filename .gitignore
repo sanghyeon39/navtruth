@@ -1,0 +1,19 @@
+# Python artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.tmp
+
+# Virtual environments & secrets
+.venv/
+venv/
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# NOTE: data/ and dist/ are intentionally tracked in Git so GitHub Actions
+# (weekly-update.yml) can commit verified data & static builds directly for
+# zero-build-time Cloudflare Pages auto-deployment.

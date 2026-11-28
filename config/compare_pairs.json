@@ -1,0 +1,31 @@
+{
+  "pairs": [
+    ["MSTY", "MSTR"], ["TSLY", "TSLA"], ["CONY", "COIN"], ["NVDY", "NVDA"],
+    ["AMZY", "AMZN"], ["APLY", "AAPL"], ["GOOY", "GOOGL"], ["MSFO", "MSFT"],
+    ["NFLY", "NFLX"], ["PLTY", "PLTR"], ["SMCY", "SMCI"], ["YBTC", "IBIT"],
+
+    ["MSTY", "CONY"], ["MSTY", "NVDY"], ["MSTY", "TSLY"], ["MSTY", "ULTY"],
+    ["MSTY", "YMAX"], ["MSTY", "JEPQ"], ["MSTY", "JEPI"], ["MSTY", "SCHD"],
+    ["TSLY", "ULTY"], ["TSLY", "CONY"], ["TSLY", "NVDY"], ["TSLY", "YMAX"],
+    ["CONY", "NVDY"], ["CONY", "ULTY"], ["CONY", "YBTC"], ["CONY", "YMAX"],
+    ["NVDY", "PLTY"], ["NVDY", "YMAG"], ["NVDY", "JEPQ"], ["NVDY", "QQQI"],
+    ["ULTY", "YMAX"], ["ULTY", "YMAG"], ["ULTY", "QDTE"], ["ULTY", "XDTE"],
+    ["YMAX", "YMAG"], ["YMAX", "QDTE"], ["YMAX", "XDTE"], ["YMAX", "JEPQ"],
+
+    ["JEPI", "JEPQ"], ["JEPI", "SCHD"], ["JEPI", "SPYI"], ["JEPI", "SPY"],
+    ["JEPI", "XYLD"], ["JEPI", "DIVO"], ["JEPI", "XDTE"], ["JEPI", "VYM"],
+    ["JEPQ", "QQQI"], ["JEPQ", "QQQ"], ["JEPQ", "SCHD"], ["JEPQ", "QYLD"],
+    ["JEPQ", "QDTE"], ["JEPQ", "YMAG"], ["JEPQ", "SPYI"],
+
+    ["SPYI", "QQQI"], ["SPYI", "SPY"], ["SPYI", "SCHD"], ["SPYI", "XDTE"],
+    ["SPYI", "XYLD"], ["SPYI", "DIVO"], ["QQQI", "QQQ"], ["QQQI", "QDTE"],
+    ["QQQI", "QYLD"], ["QQQI", "SCHD"],
+
+    ["QDTE", "XDTE"], ["QDTE", "QQQ"], ["QDTE", "QQQY"], ["QDTE", "RDTE"],
+    ["XDTE", "SPY"], ["XDTE", "RDTE"], ["RDTE", "IWM"], ["RDTE", "IWMY"],
+
+    ["QYLD", "XYLD"], ["QYLD", "RYLD"], ["QYLD", "QQQ"], ["XYLD", "SPY"],
+    ["SCHD", "VYM"], ["SCHD", "DGRO"], ["SCHD", "VIG"], ["SCHD", "SPY"],
+    ["SCHD", "DIVO"], ["SCHD", "O"], ["O", "MAIN"], ["O", "JEPI"]
+  ]
+}
